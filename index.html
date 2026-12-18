@@ -154,6 +154,18 @@
         ::-webkit-scrollbar-track { background: #000000; }
         ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #333333; }
+
+        /* Seamless 4-Edge Hero Artwork Fade into #000000 */
+        .hero-art-mask {
+            -webkit-mask-image:
+                linear-gradient(to right, transparent 0%, black 14%, black 92%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to right, transparent 0%, black 14%, black 92%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+            mask-composite: intersect;
+        }
     </style>
 </head>
 <body class="relative bg-pitchBlack text-slate-100 antialiased selection:bg-amber-400 selection:text-black">
@@ -162,26 +174,18 @@
     <header class="fixed top-0 left-0 w-full z-50 glass-header py-4">
         <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded bg-zinc-900 border border-zinc-700 flex items-center justify-center font-heading font-extrabold text-sm text-white group-hover:border-amber-400 transition-colors">
-                    Y
-                </div>
+                <img src="/favicon.png" alt="RAR Monogram" width="36" height="36" class="w-9 h-9 rounded-full object-contain ring-1 ring-zinc-700/80 group-hover:ring-amber-400 transition-all" />
                 <div class="flex flex-col">
                     <span class="font-heading text-xs font-bold tracking-widest text-white group-hover:text-amber-400 transition-colors uppercase">RIYASHDEEN (YASH)</span>
-                    <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Cybersecurity & Web3</span>
+                    <span class="font-mono text-[10px] tracking-widest text-zinc-500 uppercase">Cyber Security &amp; Web3</span>
                 </div>
             </a>
 
             <!-- Status Badge -->
             <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300">
                 <span class="pulse-dot-green"></span>
-                <span>TRACK: <strong class="text-rose-500 font-bold">Red Alpha Cybersecurity</strong> | CERTIFIED: <strong class="text-amber-400">GCIH</strong> | CANDIDATE: <strong class="text-cyan-400">CISA</strong></span>
+                <span>TRACK: <strong class="text-rose-500 font-bold">Aleph</strong> | CERTIFIED: <strong class="text-amber-400">GCIH</strong> &amp; <strong class="text-cyan-400">CISA</strong></span>
             </div>
-
-            <!-- Quick Action Link -->
-            <a href="mailto:r@rahmanr.com" class="px-4 py-2 rounded bg-white text-black font-heading font-bold text-xs tracking-wider uppercase hover:bg-amber-400 transition-all flex items-center gap-2">
-                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-                <span>Get in Touch</span>
-            </a>
         </div>
     </header>
 
@@ -193,51 +197,59 @@
         <!-- Fading Gradient Mask overlay for dark blending -->
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-pitchBlack/60 to-pitchBlack pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-5xl mx-auto text-center">
-            
-            <!-- Terminal-style Top Tag -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs font-mono mb-8">
-                <span class="text-emerald-400">$</span>
-                <span>system.init --exp="15+ Years" --target="Smart Contract & Cyber Operations"</span>
+        <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
+            <div id="hero-text-col" class="relative z-20 order-2 lg:order-1 lg:col-span-6 text-center lg:text-left">
+                <!-- Terminal-style Top Tag -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs font-mono mb-8">
+                    <span class="text-emerald-400">$</span>
+                    <span>system.init --exp="15+ Years" --target="Smart Contract &amp; Cyber Operations"</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-3xl sm:text-5xl md:text-5xl xl:text-6xl font-extrabold uppercase tracking-tight text-white leading-tight mb-8">
+                    SYSTEMS HARDENING.<br/>
+                    <span class="text-accent-yellow">OFFENSIVE CYBER DEFENSE.</span><br/>
+                    <span class="text-zinc-400">ONCHAIN SMART CONTRACT AUDITING.</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base text-zinc-400 font-light mb-10 leading-relaxed font-mono">
+                    Leveraging <span class="text-white font-medium">15+ years of Enterprise Systems, Network Engineering &amp; AWS Cloud Architecture</span> into <span class="text-emerald-400 font-medium">Offensive Cyber Operations</span>, <span class="text-amber-400 font-medium">Smart Contract Auditing</span>, and <span class="text-cyan-400 font-medium">Federated Cryptographic Systems</span>.
+                </p>
+
+                <!-- Focus Badges -->
+                <div id="hero-badges" class="flex flex-wrap justify-center lg:justify-start gap-3 mb-10 font-mono text-xs">
+                    <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
+                        <span class="diamond-gold text-sm">✦</span>
+                        <span>GIAC GCIH &amp; Advisory Board</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
+                        <span class="diamond-silver text-sm">◆</span>
+                        <span>MSc Cyber Security (Coventry Univ)</span>
+                    </div>
+                    <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
+                        <span class="diamond-pink text-sm">◇</span>
+                        <span>AWS Architect &amp; SAFe PM</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div id="hero-ctas" class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded bg-amber-400 text-black font-heading font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="folder-code" class="w-4 h-4"></i>
+                        <span>Explore Research &amp; Tools</span>
+                    </a>
+                    <a href="mailto:r@rahmanr.com" class="w-full sm:w-auto px-7 py-3.5 rounded glass-card text-zinc-300 hover:text-white font-heading font-bold text-xs uppercase tracking-wider hover:border-zinc-500 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+                        <span>r@rahmanr.com</span>
+                    </a>
+                </div>
             </div>
 
-            <!-- Main Headline (Updated Option 1) -->
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-tight mb-8">
-                SYSTEMS HARDENING.<br/>
-                <span class="text-accent-yellow">OFFENSIVE CYBER DEFENSE.</span><br/>
-                <span class="text-zinc-400">ONCHAIN SMART CONTRACT AUDITING.</span>
-            </h1>
-
-            <p class="max-w-3xl mx-auto text-sm sm:text-base text-zinc-400 font-light mb-10 leading-relaxed font-mono">
-                Leveraging <span class="text-white font-medium">15+ years of Enterprise Systems, Network Engineering & AWS Cloud Architecture</span> into <span class="text-emerald-400 font-medium">Offensive Cyber Operations</span>, <span class="text-amber-400 font-medium">Smart Contract Auditing</span>, and <span class="text-cyan-400 font-medium">Federated Cryptographic Systems</span>.
-            </p>
-
-            <!-- Focus Badges -->
-            <div class="flex flex-wrap justify-center gap-3 mb-12 font-mono text-xs">
-                <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
-                    <span class="diamond-gold text-sm">✦</span>
-                    <span>GIAC GCIH & Advisory Board</span>
+            <!-- Borderless Hero Artwork (A-v4b scaled up to fill right Hero canvas, floats seamlessly in #000000) -->
+            <div id="hero-split-art" class="relative z-10 order-1 lg:order-2 lg:col-span-6 flex items-center justify-center lg:-mr-16 xl:-mr-24 pointer-events-none">
+                <div class="relative w-full max-w-md lg:max-w-none mx-auto">
+                    <img src="assets/hero-sovereign-vault.webp" alt="The Sovereign Vault — Atmospheric Cyber Security Key Art" fetchpriority="high" decoding="async" class="w-full h-auto object-contain hero-art-mask lg:scale-[1.48] xl:scale-[1.58] lg:translate-x-2 lg:origin-center transition-transform duration-500" />
                 </div>
-                <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
-                    <span class="diamond-silver text-sm">◆</span>
-                    <span>MSc Cyber Security (Coventry Univ)</span>
-                </div>
-                <div class="px-3.5 py-2 rounded glass-card text-zinc-300 flex items-center gap-2">
-                    <span class="diamond-pink text-sm">◇</span>
-                    <span>AWS Architect & SAFe PM</span>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded bg-amber-400 text-black font-heading font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="folder-code" class="w-4 h-4"></i>
-                    <span>Explore Research & Tools</span>
-                </a>
-                <a href="mailto:r@rahmanr.com" class="w-full sm:w-auto px-7 py-3.5 rounded glass-card text-zinc-300 hover:text-white font-heading font-bold text-xs uppercase tracking-wider hover:border-zinc-500 transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
-                    <span>r@rahmanr.com</span>
-                </a>
             </div>
         </div>
     </section>
@@ -251,8 +263,8 @@
                     <div class="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">Systems Architecture & Leadership</div>
                 </div>
                 <div class="p-3">
-                    <div class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-400 mb-1">GCIH & CISA</div>
-                    <div class="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">GIAC Certified & CISA Candidate</div>
+                    <div class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-400 mb-1">GCIH &amp; CISA</div>
+                    <div class="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">GIAC &amp; ISACA Certified</div>
                 </div>
                 <div class="p-3">
                     <div class="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-400 mb-1">MSc Cyber</div>
@@ -270,7 +282,7 @@
     <div class="py-4 bg-zinc-950 border-b border-zinc-900 overflow-hidden font-mono text-[11px] text-zinc-500">
         <div class="animate-marquee whitespace-nowrap flex gap-12 items-center">
             <span>• BECTON DICKINSON (EMBECTA)</span>
-            <span class="text-rose-500 font-bold">• RED ALPHA CYBERSECURITY</span>
+            <span class="text-rose-500 font-bold">• ALEPH</span>
             <span>• ROYAL DUBAI AIR WING</span>
             <span class="text-amber-400 font-bold">• MICROSOFT</span>
             <span>• MAXWELL GEOSYSTEMS</span>
@@ -281,7 +293,7 @@
             
             <!-- Duplicated for seamless infinite loop -->
             <span>• BECTON DICKINSON (EMBECTA)</span>
-            <span class="text-rose-500 font-bold">• RED ALPHA CYBERSECURITY</span>
+            <span class="text-rose-500 font-bold">• ALEPH</span>
             <span>• ROYAL DUBAI AIR WING</span>
             <span class="text-amber-400 font-bold">• MICROSOFT</span>
             <span>• MAXWELL GEOSYSTEMS</span>
@@ -300,7 +312,7 @@
                 <div>
                     <div class="inline-flex items-center gap-2 text-amber-400 font-mono text-xs uppercase tracking-widest mb-3">
                         <i data-lucide="folder-git2" class="w-4 h-4"></i>
-                        <span>FEATURED CYBERSECURITY & WEB3 PROJECTS</span>
+                        <span>FEATURED CYBER SECURITY &amp; WEB3 PROJECTS</span>
                     </div>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
                         SYSTEMS & <span class="text-amber-400">RESEARCH DEVELOPMENT</span>
@@ -314,8 +326,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
                 <!-- Project 1: Talisman Shell Script Toolkit -->
-                <div class="glass-card rounded-xl p-8 border-zinc-800 bg-panelDark flex flex-col justify-between">
+                <div class="glass-card rounded-xl overflow-hidden border-zinc-800 bg-panelDark flex flex-col justify-between">
                     <div>
+                        <div class="relative w-full h-48 sm:h-52 overflow-hidden bg-black border-b border-emerald-500/20">
+                            <img src="assets/project-talisman.webp" alt="Talisman Cryptographic Vault Iris Artwork" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-panelDark via-panelDark/40 to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="p-8 pb-0">
                         <div class="flex items-center justify-between mb-6">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-sm font-bold">
@@ -343,17 +360,25 @@
                             <p class="text-emerald-400">[✓] Automated SSH key generation (`ssh_github_key` setup)</p>
                             <p class="text-cyan-400">[+] Hardening network interfaces & environment variables...</p>
                         </div>
+                        </div>
                     </div>
 
+                    <div class="px-8 pb-8">
                     <div class="flex items-center justify-between border-t border-zinc-900 pt-4 font-mono text-xs">
                         <span class="text-zinc-500">Language: Bash / Shell Scripting</span>
                         <a href="https://github.com/riyashdeenr/talisman" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline flex items-center gap-1">GitHub Repo <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
                     </div>
+                    </div>
                 </div>
 
                 <!-- Project 2: Secure Federated Communications (Matrix + Blockchain) -->
-                <div class="glass-card rounded-xl p-8 border-zinc-800 bg-panelDark flex flex-col justify-between">
+                <div class="glass-card rounded-xl overflow-hidden border-zinc-800 bg-panelDark flex flex-col justify-between">
                     <div>
+                        <div class="relative w-full h-48 sm:h-52 overflow-hidden bg-black border-b border-amber-400/20">
+                            <img src="assets/project-matrix.webp" alt="Secure Matrix Federation Consensus Artwork" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+                            <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-panelDark via-panelDark/40 to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="p-8 pb-0">
                         <div class="flex items-center justify-between mb-6">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono text-sm font-bold">
@@ -386,11 +411,14 @@
                                 <span class="text-zinc-500">@carol</span>
                             </div>
                         </div>
+                        </div>
                     </div>
 
+                    <div class="px-8 pb-8">
                     <div class="flex items-center justify-between border-t border-zinc-900 pt-4 font-mono text-xs">
                         <span class="text-zinc-500">Tested on 3 Linux VMs</span>
                         <a href="https://github.com/riyashdeenr/secure_federated_comms" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline flex items-center gap-1">GitHub Repo <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+                    </div>
                     </div>
                 </div>
 
@@ -439,18 +467,41 @@
                         </div>
                     </div>
 
-                    <!-- CISA Track (Target < 1 Month) -->
+                    <!-- CISA Track (Completed) -->
                     <div class="p-4 rounded bg-black border border-zinc-800">
                         <div class="flex items-center justify-between mb-2">
                             <span class="font-bold text-cyan-400">Certified Information Systems Auditor (CISA)</span>
-                            <span class="text-amber-400 font-semibold">Candidate (Target &lt; 1 Mo)</span>
+                            <span class="text-emerald-400 font-semibold">[✓] Certified</span>
                         </div>
                         <p class="text-zinc-400 text-[11px] mb-3">IS audit process, IT governance and management, information asset protection, systems lifecycle.</p>
                         <div class="w-full bg-zinc-900 rounded-full h-2 overflow-hidden">
-                            <div class="bg-amber-400 h-2 rounded-full" style="width: 90%"></div>
+                            <div class="bg-emerald-400 h-2 rounded-full" style="width: 100%"></div>
                         </div>
                     </div>
 
+                </div>
+
+                <!-- Cloud, Platform & Governance Credentials Strip -->
+                <div class="mt-6 pt-6 border-t border-zinc-900 font-mono text-xs">
+                    <div class="text-[10px] uppercase tracking-widest text-zinc-500 mb-3">Cloud Security, Platform &amp; Governance Credentials</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-3 rounded bg-black border border-cyan-500/30">
+                            <div class="text-cyan-400 font-bold text-[11px] mb-1">Wiz Partner Platform Expert</div>
+                            <div class="text-zinc-400 text-[10px] leading-relaxed">Cloud · Code · Defend Delivery &amp; Pre-Sales Technical Professional</div>
+                        </div>
+                        <div class="p-3 rounded bg-black border border-zinc-800">
+                            <div class="text-white font-bold text-[11px] mb-1">AWS Solutions Architect</div>
+                            <div class="text-zinc-400 text-[10px] leading-relaxed">Certified Associate · Cloud Infrastructure &amp; Security</div>
+                        </div>
+                        <div class="p-3 rounded bg-black border border-zinc-800">
+                            <div class="text-emerald-400 font-bold text-[11px] mb-1">MSc Cyber Security</div>
+                            <div class="text-zinc-400 text-[10px] leading-relaxed">Coventry University · Federated Cryptographic Systems</div>
+                        </div>
+                        <div class="p-3 rounded bg-black border border-zinc-800">
+                            <div class="text-amber-400 font-bold text-[11px] mb-1">SAFe® POPM/SASM &amp; CSM</div>
+                            <div class="text-zinc-400 text-[10px] leading-relaxed">Enterprise Delivery Leadership &amp; Agile Governance</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -463,7 +514,7 @@
                     </div>
                     <h3 class="font-heading font-bold text-base text-white mb-3">Offensive & Defensive Cyber Operations</h3>
                     <p class="text-zinc-400 text-xs font-mono leading-relaxed mb-6">
-                        Simulated Red/Blue operations, network analysis, cryptography, and incident response at Red Alpha Cybersecurity.
+                        Simulated Red/Blue operations, network analysis, cryptography, and incident response at Aleph.
                     </p>
                     <ul class="space-y-2 font-mono text-xs text-zinc-300">
                         <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-emerald-400"></i> Red/Blue Team Simulations</li>
@@ -493,14 +544,14 @@
                     <div class="w-10 h-10 rounded bg-zinc-900 border border-zinc-700 flex items-center justify-center text-cyan-400 mb-6 font-mono text-sm">
                         03
                     </div>
-                    <h3 class="font-heading font-bold text-base text-white mb-3">Enterprise Systems Architecture</h3>
+                    <h3 class="font-heading font-bold text-base text-white mb-3">Enterprise Systems &amp; Cloud Security</h3>
                     <p class="text-zinc-400 text-xs font-mono leading-relaxed mb-6">
-                        15+ years architecting AWS infrastructure, IoT data pipelines, RESTful APIs, Python/Shell automation, and scaling tech teams.
+                        15+ years architecting AWS infrastructure, CNAPP cloud security (Wiz), IoT data pipelines, Python/Shell automation, and scaling tech teams.
                     </p>
                     <ul class="space-y-2 font-mono text-xs text-zinc-300">
+                        <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400"></i> Wiz Platform Expert (Cloud, Code &amp; Defend)</li>
                         <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400"></i> AWS Certified Solutions Architect</li>
-                        <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400"></i> Python & Rust Development</li>
-                        <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400"></i> SAFe Product Manager & Scrum</li>
+                        <li class="flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400"></i> Python, Rust &amp; SAFe Leadership</li>
                     </ul>
                 </div>
 
@@ -538,6 +589,7 @@
 
                 <!-- Command Quick Buttons -->
                 <div class="px-6 py-2 bg-zinc-950 border-t border-zinc-900 flex flex-wrap gap-2 text-[11px]">
+                    <button onclick="runCmd('whoami')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-emerald-400 border border-zinc-800">whoami</button>
                     <button onclick="runCmd('help')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-amber-400 border border-zinc-800">help</button>
                     <button onclick="runCmd('contact')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800">contact</button>
                     <button onclick="runCmd('talisman')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-emerald-400 border border-zinc-800">talisman</button>
@@ -558,7 +610,12 @@
 
     <!-- RESEARCH BLOG / "THE BLOB" TEASER (Positioned at bottom before footer) -->
     <section id="blob-teaser" class="py-20 px-6 relative z-10 bg-pitchBlack border-t border-zinc-900">
-        <div class="max-w-4xl mx-auto glass-card rounded-xl p-8 sm:p-12 border-zinc-800 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto glass-card rounded-xl border-zinc-800 text-center relative overflow-hidden bg-panelDark">
+            <div class="relative w-full h-52 sm:h-64 overflow-hidden bg-black border-b border-amber-400/15">
+                <img src="assets/blob-research.webp" alt="The Blob Security Research Vault Artwork" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-panelDark via-panelDark/40 to-transparent pointer-events-none"></div>
+            </div>
+            <div class="p-8 sm:p-12 relative">
             <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="w-12 h-12 rounded bg-zinc-900 border border-zinc-700 flex items-center justify-center text-amber-400 mx-auto mb-6 shadow-lg shadow-amber-500/20">
@@ -570,12 +627,13 @@
             </h3>
 
             <p class="text-zinc-400 text-xs sm:text-sm font-mono max-w-xl mx-auto mb-8 leading-relaxed">
-                With my <strong class="text-amber-400">GIAC GCIH</strong> certification completed and <strong class="text-cyan-400">CISA</strong> audit credentials in progress, this landing page will expand into an active security blog ("The Blob") featuring smart contract exploit breakdowns, network triage logs, and vulnerability write-ups.
+                With my <strong class="text-amber-400">GIAC GCIH</strong> and <strong class="text-cyan-400">CISA</strong> credentials completed, this landing page will expand into an active security blog ("The Blob") featuring smart contract exploit breakdowns, network triage logs, and vulnerability write-ups.
             </p>
 
             <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded bg-black border border-zinc-800 font-mono text-xs text-zinc-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                 <span>STATUS: GCIH & AUDIT WRITE-UPS IN PROGRESS</span>
+            </div>
             </div>
         </div>
     </section>
@@ -585,7 +643,7 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 font-mono">
             <div>
                 <div class="font-heading font-extrabold text-sm text-white mb-1">RIYASHDEEN (YASH) A R</div>
-                <p class="text-[11px] text-zinc-500">Associate Cybersecurity Specialist | Red Alpha Cybersecurity | MSc Cyber Security (Coventry University)</p>
+                <p class="text-[11px] text-zinc-500">Cyber Security Engineering &amp; Audit | Aleph | MSc Cyber Security (Coventry University)</p>
             </div>
 
             <!-- Verified Social Links -->
@@ -630,8 +688,9 @@
             height = canvas.height = window.innerHeight;
         });
 
-        // Computer Code Symbols
+        // Computer Code Symbols + Rare Signature Arabic Seal Glyphs (Bright Electric Gold Reserved Exclusively for ر أ ر)
         const charPool = ['x', '0', '1', '$', '0x', ';', '{', '}', '#', '_', '>', '+', '0x7f', '0x8a', '0xfe', 'ptr', 'fn', 'id', '0x1', 'talisman'];
+        const sealPool = ['ر', 'أ', 'ر', 'ر أ ر'];
         
         class CodeParticle {
             constructor() { this.reset(); }
@@ -639,15 +698,24 @@
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.text = charPool[Math.floor(Math.random() * charPool.length)];
-                this.vy = (Math.random() - 0.5) * 0.4;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.size = Math.floor(Math.random() * 6) + 10;
-                this.alpha = Math.random() * 0.4 + 0.1;
-                const colorRand = Math.random();
-                if (colorRand > 0.85) { this.color = '16, 185, 129'; }
-                else if (colorRand > 0.70) { this.color = '251, 185, 49'; }
-                else { this.color = '200, 200, 210'; }
+                this.vy = (Math.random() - 0.5) * 0.38;
+                this.vx = (Math.random() - 0.5) * 0.38;
+
+                // ~12% of particles are Yash's signature Arabic glyphs in exclusive Bright Electric Gold (#fbb931)
+                this.isSeal = Math.random() < 0.12;
+                if (this.isSeal) {
+                    this.text = sealPool[Math.floor(Math.random() * sealPool.length)];
+                    this.size = this.text.length > 1 ? 15 : 17;
+                    this.alpha = Math.random() * 0.35 + 0.32;
+                    this.color = '251, 185, 49'; // Bright Electric Gold exclusively for ر أ ر
+                } else {
+                    this.text = charPool[Math.floor(Math.random() * charPool.length)];
+                    this.size = Math.floor(Math.random() * 6) + 10;
+                    this.alpha = Math.random() * 0.35 + 0.1;
+                    const colorRand = Math.random();
+                    if (colorRand > 0.78) { this.color = '16, 185, 129'; } // Subtle Emerald
+                    else { this.color = '195, 200, 212'; } // Muted Silver-Gray
+                }
             }
 
             update() {
@@ -660,9 +728,19 @@
             }
 
             draw() {
-                ctx.font = `${this.size}px "JetBrains Mono", monospace`;
-                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
-                ctx.fillText(this.text, this.x, this.y);
+                if (this.isSeal) {
+                    ctx.save();
+                    ctx.font = `700 ${this.size}px "Segoe UI", "Inter", sans-serif`;
+                    ctx.shadowColor = 'rgba(251, 185, 49, 0.55)';
+                    ctx.shadowBlur = 10;
+                    ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                    ctx.fillText(this.text, this.x, this.y);
+                    ctx.restore();
+                } else {
+                    ctx.font = `${this.size}px "JetBrains Mono", monospace`;
+                    ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                    ctx.fillText(this.text, this.x, this.y);
+                }
             }
         }
 
@@ -709,7 +787,7 @@
         // Terminal Interactive Simulator Logic with History & Auto-Complete
         const termOutput = document.getElementById('term-output');
         const termInput = document.getElementById('term-input');
-        const validCommands = ['help', 'contact', 'talisman', 'matrix', 'blob', 'certs', 'exp', 'clear'];
+        const validCommands = ['whoami', 'help', 'contact', 'talisman', 'matrix', 'blob', 'certs', 'exp', 'clear'];
         
         let cmdHistory = [];
         let historyIndex = -1;
@@ -755,10 +833,12 @@
             const clean = cmd.toLowerCase().trim();
             let response = '';
 
-            if (clean === 'help') {
-                response = `Available commands:\n  • contact  : Display direct contact & social profiles\n  • talisman : View details on the talismain shellscript project\n  • matrix   : View federated Matrix smart contract verification project\n  • blob     : View The Blob upcoming security research blog\n  • certs    : View GCIH, GIAC Advisory Board, CISA, AWS & SAFe certifications\n  • exp      : View 15+ years career timeline\n  • clear    : Clear terminal console`;
+            if (clean === 'whoami') {
+                response = `<span class="text-amber-400 font-bold">Riyashdeen (Yash) Abdul Rahman</span> — Cyber Security Engineering &amp; Audit @ Aleph\n  • 15+ Years Enterprise Systems, Cloud Security (Wiz / AWS) &amp; Onchain Auditing\n  • Credentials: GCIH (GIAC Advisory Board), CISA, Wiz Partner Platform Expert, MSc Cyber Security`;
+            } else if (clean === 'help') {
+                response = `Available commands:\n  • whoami   : Executive profile summary\n  • contact  : Display direct contact &amp; OpenPGP WKD info\n  • talisman : View details on the talismain shellscript project\n  • matrix   : View federated Matrix smart contract verification project\n  • blob     : View The Blob upcoming security research blog\n  • certs    : View GCIH, CISA, Wiz Platform Expert, AWS &amp; SAFe certifications\n  • exp      : View 15+ years career timeline\n  • clear    : Clear terminal console`;
             } else if (clean === 'contact') {
-                response = `<span class="text-amber-400 font-bold">[DIRECT CONTACT INFO]</span>\n  • Email    : r@rahmanr.com\n  • LinkedIn : https://www.linkedin.com/in/riyashdeenr/\n  • Credly   : https://www.credly.com/users/riyashdeenr\n  • GitHub   : https://github.com/riyashdeenr`;
+                response = `<span class="text-amber-400 font-bold">[DIRECT CONTACT INFO]</span>\n  • Email    : r@rahmanr.com\n  • OpenPGP  : WKD Enabled (openpgpkey.rahmanr.com)\n  • LinkedIn : https://www.linkedin.com/in/riyashdeenr/\n  • Credly   : https://www.credly.com/users/riyashdeenr\n  • GitHub   : https://github.com/riyashdeenr`;
             } else if (clean === 'talisman' || clean === 'talismain') {
                 response = `<span class="text-emerald-400">[TALISMAN SHELLSCRIPT]</span>\nHigh-reliability POSIX Shell orchestration toolkit for Linux node hardening, environment initialization, and SSH key management. Sanitized CRLF line endings & built for security labs. Repository: https://github.com/riyashdeenr/talisman`;
             } else if (clean === 'matrix') {
@@ -766,9 +846,9 @@
             } else if (clean === 'blob') {
                 response = `<span class="text-amber-300">[THE BLOB - UPCOMING RESEARCH BLOG]</span>\nWill host vulnerability teardowns, GCIH incident handling write-ups, CISA audit frameworks, and smart contract security research.`;
             } else if (clean === 'certs') {
-                response = `<span class="text-purple-400">[CERTIFICATIONS & CREDENTIALS]</span>\n  - <span class="text-emerald-400 font-bold">[✓] GIAC Certified Incident Handler (GCIH)</span> (GIAC Advisory Board Member)\n  - <span class="text-amber-400 font-bold">[⏳] Candidate: Certified Information Systems Auditor (CISA - Expected < 1 Mo)</span>\n  - <span class="text-emerald-400">[✓] MSc Cyber Security (Coventry University)</span>\n  - <span class="text-emerald-400">[✓] AWS Certified Solutions Architect - Associate</span>\n  - <span class="text-emerald-400">[✓] SAFe 5 Advanced Scrum Master & POPM</span>\n  - <span class="text-cyan-400">Credly Profile:</span> https://www.credly.com/users/riyashdeenr`;
+                response = `<span class="text-purple-400">[CERTIFICATIONS &amp; CREDENTIALS]</span>\n  - <span class="text-emerald-400 font-bold">[✓] GIAC Certified Incident Handler (GCIH)</span> (GIAC Advisory Board Member)\n  - <span class="text-emerald-400 font-bold">[✓] Certified Information Systems Auditor (CISA)</span>\n  - <span class="text-cyan-400 font-bold">[✓] Wiz Partner Platform Expert</span> (Cloud, Code &amp; Defend Delivery · Pre-Sales Technical)\n  - <span class="text-emerald-400">[✓] MSc Cyber Security (Coventry University)</span>\n  - <span class="text-emerald-400">[✓] AWS Certified Solutions Architect - Associate</span>\n  - <span class="text-emerald-400">[✓] SAFe 5 Advanced Scrum Master &amp; POPM · CSM</span>\n  - <span class="text-cyan-400">Credly Profile:</span> https://www.credly.com/users/riyashdeenr`;
             } else if (clean === 'exp') {
-                response = `<span class="text-cyan-400 font-bold">[15+ YEARS EXPERIENCE]</span>\nRed Alpha Cybersecurity • Microsoft • Rakuten Group • Mott MacDonald • Becton Dickinson (Embecta) • Royal Dubai Air Wing • Maxwell GeoSystems`;
+                response = `<span class="text-cyan-400 font-bold">[15+ YEARS EXPERIENCE]</span>\nAleph • Microsoft • Rakuten Group • Mott MacDonald • Becton Dickinson (Embecta) • Royal Dubai Air Wing • Maxwell GeoSystems`;
             } else if (clean === 'clear') {
                 termOutput.innerHTML = '';
                 return;
